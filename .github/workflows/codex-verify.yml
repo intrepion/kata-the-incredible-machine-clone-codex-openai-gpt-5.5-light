@@ -21,3 +21,7 @@ jobs:
       - run: npm run test
       - run: npm run build
       - run: node scripts/verify-arcade.mjs
+      - name: Install coverage tooling
+        run: npm --prefix tools/coverage ci --ignore-scripts --no-audit --no-fund
+      - name: Report authored coverage
+        run: npm --prefix tools/coverage run coverage
