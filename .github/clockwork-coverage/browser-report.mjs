@@ -42,7 +42,7 @@ try {
   }]});
   await server.listen();
   const origin='http://127.0.0.1:'+server.httpServer.address().port;
-  browser=await chromium.launch({executablePath:process.env.CLOCKWORK_CHROMIUM});
+  browser=await chromium.launch({chromiumSandbox:process.env.COVERAGE_LOCAL_SANDBOX === "1",executablePath:process.env.CLOCKWORK_CHROMIUM});
   const page=await browser.newPage({viewport:{width:1280,height:960}});
   const errors=[];
   page.on('pageerror',error=>errors.push(error.message));
